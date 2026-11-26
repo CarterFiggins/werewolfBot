@@ -90,7 +90,7 @@ async function removesDeadPermissions(
   deadCharacter = await handleCharactersDeath(interaction, deadCharacter, deadUser, deadMember)
 
   if (deadUser?.is_chaos_target && causeOfDeath !== WaysToDie.HANGED) {
-    await killChaosDemon(interaction, deadMember)
+    await killChaosDemon(interaction, deadUser, deadMember)
   }
 
   if (!_.isEmpty(deadUser?.in_love_with_ids)) {
@@ -171,10 +171,11 @@ async function removePlayer(
   await removeChannelPermissions(interaction, deadMember);
 }
 
-async function killChaosDemon(interaction, targetMember) {
+async function killChaosDemon(interaction, targetUser, targetMember) {
   const cursorChaosDemons = await findManyUsers({
     guild_id: interaction.guild.id,
     character: characters.CHAOS_DEMON,
+    chaos_target_user_id: targetUser.user_id,
     is_dead: false,
   })
   const chaosDemons = await cursorChaosDemons.toArray();

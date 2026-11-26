@@ -4,6 +4,7 @@ const { giveChannelPermissions } = require("../channelHelpers");
 const { characters } = require("./characterUtil");
 const { randomUser, getPlayersCharacter } = require("../userHelpers");
 const { fetchMember } = require("../discordHelpers");
+const { assignChaosTarget } = require("./chaosDemonHelpers");
 
 async function copyCharacters(interaction) {
   const cursorDoppelganger = await findManyUsers({
@@ -20,10 +21,6 @@ async function copyCharacters(interaction) {
 }
 
 function validateCopiedCharacter(copiedCharacter) {
-  if (copiedCharacter === characters.CHAOS_DEMON) {
-    return characters.DOPPELGANGER
-  }
-
   if (copiedCharacter === characters.CUB) {
     return characters.WEREWOLF
   }
@@ -63,6 +60,11 @@ async function copy(interaction, doppelgangerUserId, copyUserId) {
     userData.serial_kill_target_id = null;
   }
 
+  if (copiedCharacter === characters.CHAOS_DEMON) {
+    // the doppelganger gets their own random target, not the copied demon's
+    userData.chaos_target_user_id = null;
+  }
+
   await updateUser(doppelgangerUserId, guildId, userData);
 
   const doppelgangerMember = await fetchMember(interaction, doppelgangerUserId);
@@ -81,16 +83,25 @@ async function copy(interaction, doppelgangerUserId, copyUserId) {
   }
 
   await organizedChannels.afterLife.send(
-    `${doppelgangerMember} has copied ${copiedMember} and has become a ${getPlayersCharacter(copiedUserDb)}`
+    `${doppelgangerMember} has copied ${copiedMember} and has become a ${getPlayersCharacter({ ...copiedUserDb, ...userData, is_mayor: false, is_henchman: false })}`
   );
 
+  const copiedName = copiedMember?.nickname || copiedMember?.user?.username || copiedUserDb.nickname || copiedUserDb.name;
   try {
     await doppelgangerMember.send(
-      `You are now a ${isVampire}${copiedAssignedIdentity}`
+      `You copied ${copiedName}. You are now a ${isVampire}${copiedAssignedIdentity}`
     );
   } catch (e) {
     console.error(e);
     console.log("Failed to send doppelganger new character message");
+  }
+
+  if (copiedCharacter === characters.CHAOS_DEMON) {
+    await assignChaosTarget(
+      interaction,
+      { user_id: doppelgangerUserId, chaos_target_user_id: null },
+      organizedChannels
+    );
   }
 }
 

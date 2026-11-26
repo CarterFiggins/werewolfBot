@@ -21,29 +21,37 @@ async function markChaosTarget(interaction) {
   const organizedChannels = organizeChannels(channels);
 
   for (const chaosDemon of chaosDemons) {
-    let selectedChaosUserId = chaosDemon.chaos_target_user_id
-    if (!selectedChaosUserId) {
-      let aliveUserIds = await getAliveUsersIds(interaction);
-      aliveUserIds = _.filter(aliveUserIds, (id) => id != chaosDemon.user_id)
-      const targetUserId = _.sample(aliveUserIds);
-      await updateUser(chaosDemon.user_id, interaction.guild.id, {
-        chaos_target_user_id: targetUserId,
-      });
-      selectedChaosUserId = targetUserId
-    }
-    const demonMember = await fetchMember(interaction, chaosDemon.user_id)
-    const targetMember = await fetchMember(interaction, selectedChaosUserId)
-    if (!targetMember) {
-      console.warn(`markChaosTarget: could not find target member ${selectedChaosUserId}, skipping.`);
-      continue;
-    }
-    const targetUsername = targetMember.nickname || targetMember.user.username
-    organizedChannels.afterLife.send(`${demonMember} the chaos demon has chosen ${targetMember}`)
-    await updateUser(selectedChaosUserId, interaction.guild.id, {
-      is_chaos_target: true,
-    })
-    await sendMemberMessage(demonMember, `You have chosen to target ${targetUsername}. Get the villagers to hang this player. If they die in any other way you will die. Let Chaos reign, then rein in Chaos!`)
+    await assignChaosTarget(interaction, chaosDemon, organizedChannels);
   }
+}
+
+async function assignChaosTarget(interaction, chaosDemon, organizedChannels) {
+  let selectedChaosUserId = chaosDemon.chaos_target_user_id
+  const wasRandomlyPicked = !selectedChaosUserId
+  if (wasRandomlyPicked) {
+    let aliveUserIds = await getAliveUsersIds(interaction);
+    aliveUserIds = _.filter(aliveUserIds, (id) => id != chaosDemon.user_id)
+    const targetUserId = _.sample(aliveUserIds);
+    await updateUser(chaosDemon.user_id, interaction.guild.id, {
+      chaos_target_user_id: targetUserId,
+    });
+    selectedChaosUserId = targetUserId
+  }
+  const demonMember = await fetchMember(interaction, chaosDemon.user_id)
+  const targetMember = await fetchMember(interaction, selectedChaosUserId)
+  if (!targetMember) {
+    console.warn(`assignChaosTarget: could not find target member ${selectedChaosUserId}, skipping.`);
+    return;
+  }
+  const targetUsername = targetMember.nickname || targetMember.user.username
+  organizedChannels.afterLife.send(`${demonMember} the chaos demon has chosen ${targetMember}`)
+  await updateUser(selectedChaosUserId, interaction.guild.id, {
+    is_chaos_target: true,
+  })
+  const pickedMessage = wasRandomlyPicked
+    ? `I have picked ${targetUsername} as your target.`
+    : `You have chosen to target ${targetUsername}.`
+  await sendMemberMessage(demonMember, `${pickedMessage} Get the villagers to hang this player. If they die in any other way you will die. Let Chaos reign, then rein in Chaos!`)
 }
 
 async function foundAliveChaosDemonsWithTarget(interaction, deadUser) {
@@ -97,6 +105,7 @@ async function chaosDemonInLove(interaction, demon, inLoveWithUser) {
 
 module.exports = {
   markChaosTarget,
+  assignChaosTarget,
   foundAliveChaosDemonsWithTarget,
   getChaosWinIds,
   chaosDemonInLove,
