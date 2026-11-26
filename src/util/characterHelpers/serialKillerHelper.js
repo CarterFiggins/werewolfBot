@@ -1,7 +1,7 @@
 const _ = require("lodash");
 const { findManyUsers, findUser, updateUser } = require("../../werewolf_db");
 const { characters } = require("./characterUtil");
-const { removesDeadPermissions, WaysToDie } = require("../deathHelper");
+const { removesDeadPermissions, WaysToDie, castWitchCurse } = require("../deathHelper");
 const { PowerUpNames } = require("../powerUpHelpers");
 const { getRandomGif } = require("../botMessages/randomGif");
 const { fetchMember } = require("../discordHelpers");
@@ -80,8 +80,13 @@ async function executeSerialKillerKill(interaction, guardedIds, existingDeathIds
         return;
       }
 
+      let curseMessage = "";
+      if (targetDbUser.character === characters.WITCH) {
+        curseMessage = `\n${await castWitchCurse(interaction)}`;
+      }
+
       messages.push(
-        `\n* Last night, the ${deathCharacter} ${targetMember} was [MURDERED](${_.sample(murderGif)})\n`
+        `\n* Last night, the ${deathCharacter} ${targetMember} was [MURDERED](${_.sample(murderGif)})\n${curseMessage}`
       );
     })
   );

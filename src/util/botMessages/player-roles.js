@@ -167,7 +167,7 @@ roles = [
     emoji: "🧙",
     team: "werewolf",
     description: `### Witch
-* Each night, the witch chooses someone to curse. If the witch is lynched or shot, all players that the witch has cursed will die. If the witch starves, the cursed will not die. The curse will not affect werewolves. The witch will appear as a vampire to the bodyguard. If the werewolves try to target the witch the witch will join werewolves. The witch will not be in the who is alive werewolf count but will count on the werewolf team when checking if the game is over.
+* Each night, the witch chooses someone to curse. If the witch is lynched, shot, or murdered by the serial killer, all players that the witch has cursed will die. If the witch starves, the cursed will not die. The curse will not affect werewolves. The witch will appear as a vampire to the bodyguard. If the werewolves try to target the witch the witch will join werewolves. The witch will not be in the who is alive werewolf count but will count on the werewolf team when checking if the game is over.
 * Channels: witch (potentially werewolves)
 * Commands: \`/curse\``,
   },

@@ -108,7 +108,7 @@ Players can use this command to talk to other players in private. (Dead and non-
       role: 'witch',
       emoji: '💀',
       description: `### /curse (target)
-This is the Witch command. Use it in the witch channel. Use this command to select who will be cursed. If you change your mind, use the command on a different player. The curse will be final when it becomes day. If the witch dies from the villagers, then whoever is cursed will die, except werewolves and vampires.`
+This is the Witch command. Use it in the witch channel. Use this command to select who will be cursed. If you change your mind, use the command on a different player. The curse will be final when it becomes day. If the witch is hanged, shot, or murdered by the serial killer, then whoever is cursed will die, except werewolves and vampires.`
     },
     {
       label: '/vampire_bite (target)',

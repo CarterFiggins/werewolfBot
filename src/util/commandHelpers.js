@@ -157,7 +157,7 @@ async function sendGreeting(interaction, user) {
         break;
       case characters.WITCH:
         await member.send(
-          `You are a **Witch**.\n${voteText}\nYou are on the werewolf team, but you don't know which players are the werewolves.\nYou can curse a player in the game with the \`/curse\` command.\nWhen you are hanged by the villagers, the players that are cursed will die.\nWerewolves are not affected by the curse.\nIf the werewolves kill you, your curse does nothing.`
+          `You are a **Witch**.\n${voteText}\nYou are on the werewolf team, but you don't know which players are the werewolves.\nYou can curse a player in the game with the \`/curse\` command.\nIf you are hanged by the villagers, shot, or murdered by the serial killer, the players that are cursed will die.\nWerewolves are not affected by the curse.\nIf the werewolves kill you or you starve, your curse does nothing.`
         );
         break;
       case characters.VAMPIRE:

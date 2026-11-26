@@ -615,7 +615,7 @@ const bodyguardStart =
   "You are a bodyguard who protects this town! Use the `/guard` command to guard people at night. If you guard a player that the werewolves attack, you will save them and they will not die. You can guard yourself, but you can't guard someone twice in a row.";
 
 const witchStart =
-  "You are a witch! You help the werewolves by cursing villagers with the `/curse` command. If the villagers kill you, then all the villagers who have the curse will die.";
+  "You are a witch! You help the werewolves by cursing villagers with the `/curse` command. If you are hanged, shot, or murdered by the serial killer, then all the villagers who have the curse will die.";
 
 const vampireStart =
   "You are a vampire! Use the `/vampire_bite` command to turn villagers into vampires. **Vampire king's first bite might transform a player into a vampire depending on the settings.** After that, it takes two bites for them to transform. Watch out for werewolves! They will kill you if you try to bite them or get in the way of their prey. Depending on the settings, this might not apply to the vampire king.";
