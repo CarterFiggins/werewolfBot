@@ -36,6 +36,8 @@ async function checkGame(interaction, chaosWinsIds) {
 }
 
 async function checkForWinner(interaction, chaosWinsIds) {
+  // fill the member cache so the win messages can show every player's name
+  await fetchMembers(interaction);
   const { aliveUsers, deadUsers, loverTeams } = await orderAllPlayers(interaction);
   const game = await findGame(interaction.guild.id);
   const chaosCount = aliveUsers?.chaosDemon?.length || 0;
@@ -185,12 +187,12 @@ function coupleWinMessage(interaction, cupidTeamWinners) {
   const userStatus = (user) => user.is_dead ? "(dead)" : "(alive)"
   interaction.townAnnouncements.push(`# Cupid and Couple Wins!`)
   cupidTeamWinners.forEach((coupleTeam) => {
-    const cupidMember = members.get(coupleTeam.cupid.user_id);
+    const cupidMember = members.get(coupleTeam.cupid.user_id) || coupleTeam.cupid.nickname || coupleTeam.cupid.name;
     const sideCharacters = getSideCharacters(interaction, coupleTeam.cupid)
     interaction.townAnnouncements.push(`## Cupid: ${cupidMember} ${userStatus(coupleTeam.cupid)} ${sideCharacters.join(", ")}`)
     interaction.townAnnouncements.push(`## Cupid's Couple`)
     _.forEach(coupleTeam.cupidsCouple, (coupleUser) => {
-      const coupleMember = members.get(coupleUser.user_id);
+      const coupleMember = members.get(coupleUser.user_id) || coupleUser.nickname || coupleUser.name;
       const sideCharacters = getSideCharacters(interaction, coupleUser)
       interaction.townAnnouncements.push(`### * ${coupleMember} ${coupleUser.character} ${userStatus(coupleUser)} ${sideCharacters.join(", ")}`)
     })

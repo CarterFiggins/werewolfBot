@@ -182,7 +182,7 @@ function getSideCharacters(interaction, user) {
   if (!_.isEmpty(user.in_love_with_ids)) {
     user.in_love_with_ids.forEach((id) => {
       const memberInLove = members.get(id)
-      sideCharacters.push(`in love with ${memberInLove}`)
+      sideCharacters.push(`in love with ${memberInLove || "a player who left the server"}`)
     })
   }
 
@@ -192,7 +192,8 @@ function getSideCharacters(interaction, user) {
 async function buildAlivePlayersMessage(interaction, channel) {
   const cursor = await findAllUsers(interaction.guild.id);
   const dbUsers = await cursor.toArray();
-  const members = interaction.guild.members.cache;
+  // the cache only has members Discord already sent us, so fetch them all first
+  const members = await fetchMembers(interaction);
 
   if (_.isEmpty(dbUsers)) {
     const { playersCount, playingMembers } = await getPlayingCount(interaction);

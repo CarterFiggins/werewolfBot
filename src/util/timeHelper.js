@@ -38,7 +38,7 @@ const { executeSerialKillerKill, getAliveSerialKillerIds } = require("./characte
 const { clearPicksOnDeadPlayers } = require("./nightPicksHelper");
 const { getRandomGif } = require("./botMessages/randomGif");
 const { buildAlivePlayersMessage } = require("./userHelpers");
-const { fetchMember } = require("./discordHelpers");
+const { fetchMember, fetchMembers } = require("./discordHelpers");
 
 async function timeScheduling(interaction) {
   await endGuildJobs(interaction);
@@ -310,7 +310,7 @@ async function nightTimeJob(interaction) {
   await removeStunnedUsers(interaction)
 
   if (settings.reveal_votes_before_hanging) {
-    const votersMessage = await getAllVotersMessage(guildId, interaction.guild.members.cache);
+    const votersMessage = await getAllVotersMessage(guildId, await fetchMembers(interaction));
     await organizedChannels.townSquare.send(
       `## 📣 The votes are in!\n${votersMessage}`
     );

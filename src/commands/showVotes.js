@@ -3,7 +3,7 @@ const _ = require("lodash");
 const { commandNames } = require("../util/commandHelpers");
 const { permissionCheck } = require("../util/permissionCheck");
 const { getCountedVotes, findManyVotes, findGame, findSettings } = require("../werewolf_db");
-const { fetchMember } = require("../util/discordHelpers");
+const { fetchMember, fetchMembers } = require("../util/discordHelpers");
 const { buildVotersForMessage } = require("../util/voteHelpers");
 
 module.exports = {
@@ -108,7 +108,8 @@ module.exports = {
       }
 
       const targetUser = interaction.options.getUser("target");
-      const members = interaction.guild.members.cache;
+      // the cache only has members Discord already sent us, so fetch them all first
+      const members = await fetchMembers(interaction);
       let cursorVotes = null;
       if (targetUser) {
         cursorVotes = await findManyVotes({

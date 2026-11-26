@@ -23,10 +23,10 @@ function buildVotersForMessage(votes, members) {
   let message = "";
 
   _.forEach(usersIdsOnVoterBoard, (userId) => {
-    message += `Players voting for ${members.get(userId)}\n`;
+    message += `Players voting for ${members.get(userId) || "a player who left the server"}\n`;
     _.forEach(votedForMap.get(userId), (voter) => {
       const mayorTag = voter.weight >= 2 ? " 🎩 (Mayor, counts as 2)" : "";
-      message += `  ${voter.member}${mayorTag}\n`;
+      message += `  ${voter.member || "a player who left the server"}${mayorTag}\n`;
     });
   });
 
