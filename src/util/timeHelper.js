@@ -35,6 +35,7 @@ const { removeBlackmails } = require("./powerUp/blackmailHelper");
 const { shootCupidsArrows, sendLoveProtectedMessage } = require("./characterHelpers/cupidHelper");
 const { electMayor } = require("./mayorHelper");
 const { executeSerialKillerKill, getAliveSerialKillerIds } = require("./characterHelpers/serialKillerHelper");
+const { clearPicksOnDeadPlayers } = require("./nightPicksHelper");
 const { getRandomGif } = require("./botMessages/randomGif");
 const { buildAlivePlayersMessage } = require("./userHelpers");
 const { fetchMember } = require("./discordHelpers");
@@ -316,6 +317,7 @@ async function nightTimeJob(interaction) {
   }
 
   const chaosWinsIds = await handleVotingDeath(interaction)
+  await clearPicksOnDeadPlayers(interaction)
   await removeBlackmails(guildId)
   await activateArmedSmokeBombs(interaction)
   await checkGame(interaction, chaosWinsIds);

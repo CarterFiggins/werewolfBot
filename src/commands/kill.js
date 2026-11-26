@@ -61,13 +61,6 @@ module.exports = {
         });
         return;
       }
-      if (game.is_day) {
-        await interaction.reply({
-          content: "It is day time. You hunt at night.",
-          ephemeral: false,
-        });
-        return;
-      }
       if (targetedUser.bot) {
         await interaction.reply({
           content: `You can't kill me!\n${getRandomBotGif()}`,
@@ -128,13 +121,6 @@ module.exports = {
         content:
           "Don't use kill here! Someone might see you! Go the the werewolf channel",
         ephemeral: true,
-      });
-      return;
-    }
-    if (game.is_day) {
-      await interaction.reply({
-        content: "It is day time. Werewolves hunt at night.",
-        ephemeral: false,
       });
       return;
     }

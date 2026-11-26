@@ -3,7 +3,7 @@ const { SlashCommandBuilder } = require("@discordjs/builders");
 const { commandNames } = require("../util/commandHelpers");
 const { channelNames, getRandomBotGif } = require("../util/channelHelpers");
 const { isAlive } = require("../util/rolesHelpers");
-const { findGame, findUser, updateUser } = require("../werewolf_db");
+const { findUser, updateUser } = require("../werewolf_db");
 const { permissionCheck } = require("../util/permissionCheck");
 const { fetchMember } = require("../util/discordHelpers");
 
@@ -35,7 +35,6 @@ module.exports = {
     }
 
     const targetedUser = await interaction.options.getUser("target");
-    const game = await findGame(interaction.guild.id);
     const channel = interaction.guild.channels.cache.get(interaction.channelId);
     const targetedMember = await fetchMember(interaction, targetedUser.id);
     const targetDbUser = await findUser(targetedUser.id, interaction.guild.id);
@@ -59,14 +58,6 @@ module.exports = {
       await interaction.reply({
         content: "You can't bite because you are injured",
         ephemeral: true,
-      });
-      return;
-    }
-    if (game.is_day) {
-      await interaction.reply({
-        content:
-          "It is day time. You hunt at night.\nhttps://tenor.com/ZtPg.gif",
-        ephemeral: false,
       });
       return;
     }

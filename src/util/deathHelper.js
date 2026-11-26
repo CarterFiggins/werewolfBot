@@ -24,6 +24,7 @@ const { sendMemberMessage } = require("./botMessages/sendMemberMessages");
 const { getRandomGif } = require("./botMessages/randomGif");
 const { isSmokeBombed } = require("./powerUp/smokeBombHelper");
 const { releaseBlackmailedBy } = require("./powerUp/blackmailHelper");
+const { clearPicksOnDeadPlayers } = require("./nightPicksHelper");
 
 const WaysToDie = {
   HANGED: 'Hanged',
@@ -280,6 +281,7 @@ async function gunFire(interaction, targetDbUser, userWhoShot, randomFire = fals
   } else {
     await sendGunDeathMessage({ interaction, deadCharacter, deadTargetMember, targetDbUser, memberWhoShot, randomFire })
   }
+  await clearPicksOnDeadPlayers(interaction);
   await checkGame(interaction);
 }
 

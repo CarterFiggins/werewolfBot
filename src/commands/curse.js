@@ -3,7 +3,7 @@ const { commandNames } = require("../util/commandHelpers");
 const { characters } = require("../util/characterHelpers/characterUtil")
 const { channelNames, getRandomBotGif } = require("../util/channelHelpers");
 const { isAlive } = require("../util/rolesHelpers");
-const { findGame, findUser, updateUser } = require("../werewolf_db");
+const { findUser, updateUser } = require("../werewolf_db");
 const { permissionCheck } = require("../util/permissionCheck");
 const { getRandomGif } = require("../util/botMessages/randomGif");
 const { fetchMember } = require("../util/discordHelpers");
@@ -48,21 +48,12 @@ module.exports = {
     await interaction.deferReply({ ephemeral: false });
 
     const targetedUser = await interaction.options.getUser("target");
-    const game = await findGame(interaction.guild.id);
     const targetedMember = await fetchMember(interaction, targetedUser.id);
     const targetDbUser = await findUser(targetedUser.id, interaction.guild.id);
 
     if (!targetedMember) {
       await interaction.editReply({
         content: "Could not find that player in the server. Try again.",
-        ephemeral: false,
-      });
-      return;
-    }
-    if (game.is_day) {
-      const gif = await getRandomGif("magic");
-      await interaction.editReply({
-        content: `It is day time. Your [dark magic](${gif || ""}) works at night.`,
         ephemeral: false,
       });
       return;

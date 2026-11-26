@@ -73,21 +73,21 @@ Shows you your character in the game.`
       role: 'werewolf, cub, serial killer',
       emoji: '🗡️',
       description: `### /kill (target)
-This is a Werewolf and Serial Killer command. Werewolves use it at night in the werewolf channel; serial killers use it in the serial-killer channel. You may change your target using this same command. Each werewolf can target a player — if targets don't match, the bot picks one. The serial killer can only target one player per night and cannot target other serial killers.`
+This is a Werewolf and Serial Killer command. Werewolves use it at night in the werewolf channel; serial killers use it in the serial-killer channel. You may change your target using this same command. Each werewolf can target a player — if targets don't match, the bot picks one. The serial killer can only target one player per night and cannot target other serial killers. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
     },
     {
       label: '/guard (target)',
       role: 'bodyguard',
       emoji: '🛡️',
       description: `### /guard (target)
-This is a Bodyguard command. It is used at night in the bodyguard channel to guard an alive player. If a werewolf targets this player they will not die. If someone is going to get hanged, the guard cannot save them. Use by typing the command and hitting enter and choosing a player to guard.`
+This is a Bodyguard command. It is used at night in the bodyguard channel to guard an alive player. If a werewolf targets this player they will not die. If someone is going to get hanged, the guard cannot save them. Use by typing the command and hitting enter and choosing a player to guard. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
     },
     {
       label: '/investigate (target)',
       role: 'seer, fool',
       emoji: '🔍',
       description: `### /investigate (target)
-This is a Seer and Fool's command. It is used at night in the seer channel to investigate an alive player. After selecting a player, the Werewolf Bot will tell you in the morning if that player is a werewolf or not. Use by typing the command and hitting enter and choosing a player to investigate.`
+This is a Seer and Fool's command. It is used at night in the seer channel to investigate an alive player. After selecting a player, the Werewolf Bot will tell you in the morning if that player is a werewolf or not. Use by typing the command and hitting enter and choosing a player to investigate. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
     },
     {
       label: '/shoot (target)',
@@ -108,14 +108,14 @@ Players can use this command to talk to other players in private. (Dead and non-
       role: 'witch',
       emoji: '💀',
       description: `### /curse (target)
-This is the Witch command. Use it in the witch channel. Use this command to select who will be cursed. If you change your mind, use the command on a different player. The curse will be final when it becomes day. If the witch is hanged, shot, or murdered by the serial killer, then whoever is cursed will die, except werewolves and vampires.`
+This is the Witch command. Use it in the witch channel. Use this command to select who will be cursed. If you change your mind, use the command on a different player. The curse will be final when it becomes day. If the witch is hanged, shot, or murdered by the serial killer, then whoever is cursed will die, except werewolves and vampires. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
     },
     {
       label: '/vampire_bite (target)',
       role: 'vampire king, vampire',
       emoji: '🧛',
       description: `### /vampire_bite (target)
-This is the Vampires command. Use it in the vampire channel. Each vampire is able to bite one other player each night. When a villager is bitten twice they turn into a vampire and are able to use this command. If they try to bite a werewolf or bite the same target as the werewolves they will die. The admin can change the settings to protect the first vampire (vampire king) from dying this way. The bodyguard, witch, werewolves, and chaos demon cannot be converted into a vampire.`
+This is the Vampires command. Use it in the vampire channel. Each vampire is able to bite one other player each night. When a villager is bitten twice they turn into a vampire and are able to use this command. If they try to bite a werewolf or bite the same target as the werewolves they will die. The admin can change the settings to protect the first vampire (vampire king) from dying this way. The bodyguard, witch, werewolves, and chaos demon cannot be converted into a vampire. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
     },
     {
       label: '/copy (target)',
@@ -129,14 +129,14 @@ This is the Doppelganger command. Use it to copy a players character and become 
       role: 'grouchy granny',
       emoji: '🔇',
       description: `### /mute (target)
-This is the Grouchy Granny command. Use it in the town square channel. Can be used any time during the day. It will last the rest of the day and through the night. While the player is muted they will be able to leave messages in the outcast channel. The mute will be removed the next morning and the granny will not be able to mute them again. This will stop a player from using a night power, e.g., the seer will not be able to investigate, or the vampire will not be able to bite.`
+This is the Grouchy Granny command. Use it in the outcasts channel, during the day or at night. The mute starts the next morning and lasts that day and through the night. While the player is muted they will be able to leave messages in the outcast channel. The mute will be removed the next morning and the granny will not be able to mute them again. This will stop a player from using a night power, e.g., the seer will not be able to investigate, or the vampire will not be able to bite. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
     },
     {
       label: '/bestow_power (target) (power)',
       role: 'Monarch',
       emoji: '🎁',
       description: `### /bestow_power (target) (power)
-This is the Monarch command. It is used to give powers to another player. The Monarch cannot give powers to themselves because that would be selfish. Powers that can be given.\n${showAllPowerUpMessages()}`
+This is the Monarch command. It is used to give powers to another player. The Monarch cannot give powers to themselves because that would be selfish. You can pick who gets a power during the day to plan ahead, and it will be given that night. If they die before then, you will be told to pick someone new. Powers that can be given.\n${showAllPowerUpMessages()}`
     },
     {
       label: '/cupids_arrows (target1) (target2)',

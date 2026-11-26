@@ -3,7 +3,7 @@ const { commandNames } = require("../util/commandHelpers");
 const { characters } = require("../util/characterHelpers/characterUtil")
 const { getRandomBotGif, channelNames } = require("../util/channelHelpers");
 const { roleNames, isAlive } = require("../util/rolesHelpers");
-const { findGame, findUser, updateUser } = require("../werewolf_db");
+const { findUser, updateUser } = require("../werewolf_db");
 const { permissionCheck } = require("../util/permissionCheck");
 const { fetchMember } = require("../util/discordHelpers");
 
@@ -36,7 +36,6 @@ module.exports = {
 
     const muteUser = interaction.options.getUser("muted");
     const mutedDbUser = await findUser(muteUser.id, interaction.guild.id);
-    const game = await findGame(interaction.guild.id);
     const channel = interaction.guild.channels.cache.get(interaction.channelId);
     const votedMember = await fetchMember(interaction, muteUser.id);
 
@@ -57,14 +56,6 @@ module.exports = {
       await interaction.reply({
         content:
           "Use mute in the out_casts channel",
-        ephemeral: true,
-      });
-      return;
-    }
-    if (game.is_day) {
-      await interaction.reply({
-        content:
-          "It is day time. You can only mute at night",
         ephemeral: true,
       });
       return;

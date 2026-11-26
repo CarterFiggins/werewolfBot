@@ -4,7 +4,7 @@ const { commandNames } = require("../util/commandHelpers");
 const { characters } = require("../util/characterHelpers/characterUtil")
 const { channelNames } = require("../util/channelHelpers");
 const { isAlive } = require("../util/rolesHelpers");
-const { findGame, findUser, updateUser } = require("../werewolf_db");
+const { findUser, updateUser } = require("../werewolf_db");
 const { permissionCheck } = require("../util/permissionCheck");
 const { fetchMember } = require("../util/discordHelpers");
 
@@ -40,7 +40,6 @@ module.exports = {
     }
 
     const targetedUser = await interaction.options.getUser("target");
-    const game = await findGame(interaction.guild.id);
     const channel = interaction.guild.channels.cache.get(interaction.channelId);
     const targetedMember = await fetchMember(interaction, targetedUser.id);
     const targetDbUser = await findUser(targetedUser.id, interaction.guild.id);
@@ -56,13 +55,6 @@ module.exports = {
       await interaction.reply({
         content: "Your magic only works in the seer channel",
         ephemeral: true,
-      });
-      return;
-    }
-    if (game.is_day) {
-      await interaction.reply({
-        content: "It is day time. Your power works at night.",
-        ephemeral: false,
       });
       return;
     }

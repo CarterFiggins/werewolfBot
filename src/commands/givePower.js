@@ -4,7 +4,7 @@ const { commandNames } = require("../util/commandHelpers");
 const { characters } = require("../util/characterHelpers/characterUtil")
 const { isAlive } = require("../util/rolesHelpers");
 const { channelNames } = require("../util/channelHelpers");
-const { findUser, updateUser, findGame } = require("../werewolf_db");
+const { findUser, updateUser } = require("../werewolf_db");
 const { permissionCheck } = require("../util/permissionCheck");
 const { PowerUpNames } = require("../util/powerUpHelpers");
 const { fetchMember } = require("../util/discordHelpers");
@@ -57,7 +57,6 @@ module.exports = {
       return;
     }
 
-    const game = await findGame(interaction.guild.id);
     const power = interaction.options.getString("power");
     const channel = interaction.guild.channels.cache.get(interaction.channelId);
     const targetedUser = await interaction.options.getUser("target");
@@ -82,13 +81,6 @@ module.exports = {
     if (dbUser.giving_user_id === "bot") {
       await interaction.reply({
         content: "It's too late! You gave the gun to me. https://tenor.com/rcQQ7sUBwuk.gif",
-        ephemeral: false,
-      });
-      return;
-    }
-    if (game.is_day) {
-      await interaction.reply({
-        content: "It is day time. Wait for night to give power.",
         ephemeral: false,
       });
       return;
