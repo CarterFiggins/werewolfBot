@@ -80,6 +80,14 @@ async function executeSerialKillerKill(interaction, guardedIds, existingDeathIds
         return;
       }
 
+      if (targetDbUser.character === characters.HUNTER) {
+        const injuredGif = await getRandomGif("injured");
+        messages.push(
+          `\n* Last night, the serial killer attacked and [injured](${injuredGif || ""}) the **${deathCharacter}**, ${targetMember}. Despite their injuries, the hunter has one last chance to fight back. ${targetMember} now has the opportunity to \`/shoot\` any player with their gun before succumbing to their wounds.\nChoose wisely, ${targetMember}. The fate of the village may rest on your final shot.\n`
+        );
+        return;
+      }
+
       let curseMessage = "";
       if (targetDbUser.character === characters.WITCH) {
         curseMessage = `\n${await castWitchCurse(interaction)}`;
