@@ -8,6 +8,7 @@ const { characters } = require("./characterUtil");
 const { werewolfKillDeathMessage } = require("../deathHelper");
 const { sendMemberMessage } = require("../botMessages/sendMemberMessages");
 const { fetchMember } = require("../discordHelpers");
+const { getRandomGif } = require("../botMessages/randomGif");
 
 async function getKillTargetedUsers(interaction) {
   const guildId = interaction.guild.id;
@@ -130,6 +131,8 @@ You do not count as a villager or a werewolf for victory.`
           );
           await organizedChannels.werewolves.send(`${deadMember} now serves the pack as your hidden Henchman.`)
           await organizedChannels.afterLife.send(`${deadMember} now serves the werewolves as the Henchman.`)
+          const henchmanGif = await getRandomGif("disguise");
+          message.push(`* Last night, dark whispers spread through the village. The werewolves have turned someone to their side. A [Henchman](${henchmanGif || ""}) now walks among you, secretly working for the pack.`)
         }
       }
       else if (deadUser.has_lycan_guard) {
