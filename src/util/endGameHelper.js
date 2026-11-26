@@ -81,20 +81,35 @@ async function checkForWinner(interaction, chaosWinsIds) {
     return true;
   }
 
-  if (totalCount === 2 && !_.isEmpty(loverTeams)) {
-    coupleWinMessage(interaction, loverTeams)
+  // The couple (and their cupid) win when they are the only players left.
+  // This runs before the serial killer checks so a serial killer in love can still win with their partner.
+  const countedAliveIds = _.map(
+    [
+      ...aliveUsers.werewolves,
+      ...aliveUsers.vampires,
+      ...aliveUsers.witches,
+      ...aliveUsers.villagers,
+      ...aliveUsers.chaosDemon,
+      ...aliveUsers.serialKillers,
+    ],
+    "user_id"
+  );
+  const loneCoupleTeams = _.filter(loverTeams, (loverTeam) => {
+    const teamIds = [loverTeam.cupid.user_id, ..._.map(loverTeam.cupidsCouple, "user_id")];
+    return _.every(countedAliveIds, (id) => teamIds.includes(id));
+  });
+  if (!_.isEmpty(loneCoupleTeams)) {
+    coupleWinMessage(interaction, loneCoupleTeams)
     return true;
   }
 
-  if (serialKillerCount > 0 && werewolfCount + vampireCount + chaosCount + villagerCount + witchCount === 0) {
+  // Serial killers are not a team. Only one serial killer can win, by being the last one alive.
+  if (serialKillerCount === 1 && werewolfCount + vampireCount + chaosCount + villagerCount + witchCount === 0) {
     interaction.townAnnouncements.push(
       `# Serial Killer Wins!
 The serial killer has eliminated everyone else. They are the last one standing.
-## Winners
-### Alive:
-${listUsers(aliveUsers.serialKillers)}
-### Dead:
-${listUsers(deadUsers.serialKillers)}`
+## Winner
+${listUsers(aliveUsers.serialKillers)}`
     );
     return true;
   }

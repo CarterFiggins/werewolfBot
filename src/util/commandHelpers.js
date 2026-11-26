@@ -187,7 +187,7 @@ async function sendGreeting(interaction, user) {
         break;
       case characters.CUPID:
         await member.send(
-          `You are **Cupid**\n${voteText}\nOn the first night, use \`/cupids_arrows\` to pick two users that will fall in love and be on the same team. Cupid will not be able to whisper to the couple (They think it's true love, don't ruin it!) If one of them dies, the other will die from a broken heart. As Cupid, you will win with the cupid couple. Help them survive to the end. Cupid counts as a villager. If one of the couple is a werewolf, neither they nor the rest of the pack can bring themselves to kill their partner. If one of the couple is a serial killer, they can't bring themselves to kill their partner either.`
+          `You are **Cupid**\n${voteText}\nOn the first night, use \`/cupids_arrows\` to pick two users that will fall in love. Cupid will not be able to whisper to the couple (They think it's true love, don't ruin it!) If one of them dies, the other will die from a broken heart. How the couple wins: if both lovers are on the same team, they win when their team wins. If they are on different teams (for example a werewolf and a villager, or a serial killer and anyone), they win when they are the last players alive, with or without Cupid. As Cupid, you win with the couple, even if you are dead. Help them survive to the end. Cupid counts as a villager. If one of the couple is a werewolf, neither they nor the rest of the pack can bring themselves to kill their partner. If one of the couple is a serial killer, they can't bring themselves to kill their partner either.`
         );
         break;
       case characters.SERIAL_KILLER:

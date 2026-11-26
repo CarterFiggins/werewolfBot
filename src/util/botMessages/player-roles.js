@@ -187,7 +187,7 @@ roles = [
     emoji: "💘",
     team: "villager",
     description: `### Cupid
-* The first night Cupid can pick two players using \`/cupids_arrows\` to cause the two players to fall in love and be on the same team. Cupid will not be able to whisper to the lovers (They think it's true love, don't ruin it!) If one of the lovers dies, the other will die from a broken heart. As Cupid you will win with the lovers even if you are converted to a different team. Help them survive to the end. Cupid counts as a villager. Cupid can not fall in love with their own arrows. If the Chaos Demon is hit by the arrow they will join the lovers channel but their chaos target will switch to the person they are in love with. If one of the lovers is a werewolf, neither they nor the rest of the pack can bring themselves to kill their partner. If one of the lovers is a serial killer, they can't bring themselves to kill their partner either.
+* The first night Cupid can pick two players using \`/cupids_arrows\` to cause the two players to fall in love. Cupid will not be able to whisper to the lovers (They think it's true love, don't ruin it!) If one of the lovers dies, the other will die from a broken heart. How the couple wins: if both lovers are on the same team, they win when their team wins. If they are on different teams (for example a werewolf and a villager, or a serial killer and anyone), they win when they are the last players alive, with or without Cupid. As Cupid you win with the lovers, even if you are dead or converted to a different team. Help them survive to the end. Cupid counts as a villager. Cupid can not fall in love with their own arrows. If the Chaos Demon is hit by the arrow they will join the lovers channel but their chaos target will switch to the person they are in love with. If one of the lovers is a werewolf, neither they nor the rest of the pack can bring themselves to kill their partner. If one of the lovers is a serial killer, they can't bring themselves to kill their partner either.
 * Channels: none
 * Commands: \`/cupids_arrows\``,
   },
@@ -209,7 +209,7 @@ roles = [
     description: `### Serial Killer
 * The Serial Killer is a solo character. Their goal is to be the last one standing. Each night, they use \`/kill\` in their private channel to eliminate a target.
 * The werewolves cannot kill the serial killer at night. The bodyguard can block their attack.
-* Multiple serial killers cannot kill each other.
+* Serial killers are not a team. If there is more than one, they can target each other, and only one can win by being the last one alive.
 * The seer sees them as a villager.
 * The serial killer dies from the witch's curse, but will not starve if the baker dies.
 * If struck by Cupid's arrow, their win condition changes to surviving alongside their lover.

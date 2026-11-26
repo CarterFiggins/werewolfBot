@@ -73,7 +73,7 @@ Shows you your character in the game.`
       role: 'werewolf, cub, serial killer',
       emoji: '🗡️',
       description: `### /kill (target)
-This is a Werewolf and Serial Killer command. Werewolves use it at night in the werewolf channel; serial killers use it in the serial-killer channel. You may change your target using this same command. Each werewolf can target a player — if targets don't match, the bot picks one. The serial killer can only target one player per night and cannot target other serial killers. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
+This is a Werewolf and Serial Killer command. Werewolves use it at night in the werewolf channel; serial killers use it in the serial-killer channel. You may change your target using this same command. Each werewolf can target a player — if targets don't match, the bot picks one. The serial killer can only target one player per night. Serial killers are not a team and can target each other. You can pick your target during the day to plan ahead, and it will be used that night. If your target dies before then, you will be told to pick someone new.`
     },
     {
       label: '/guard (target)',
@@ -143,7 +143,7 @@ This is the Monarch command. It is used to give powers to another player. The Mo
       role: 'cupid',
       emoji: '🏹',
       description: `### /cupids_arrows (target1) (target2)
-This is the Cupids command. It is used to cause two players to fall in love. The two players in love will join a private channel where they can ~~discuss strategies about the game~~ flirt. The two lovers want to be alive at the end of the game and be on the winning team to win. If they are on separate teams they have to be the last ones alive to win.`
+This is the Cupids command. It is used to cause two players to fall in love. The two players in love will join a private channel where they can ~~discuss strategies about the game~~ flirt. Both lovers must be alive at the end of the game to win. If they are on the same team, they win when their team wins. If they are on different teams (for example a werewolf and a villager, or a serial killer and anyone), they win when they are the last players alive, with or without Cupid. Cupid wins with them even if Cupid is dead.`
     },
   ]
 }
